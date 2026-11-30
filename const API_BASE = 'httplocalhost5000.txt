@@ -1,0 +1,23 @@
+const API_BASE = 'http://localhost:5000';
+
+export const api = {
+  post: async (url, data) => {
+    const res = await fetch(`${API_BASE}${url}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || 'Request failed');
+    return { data: json };
+  },
+  get: async (url) => {
+    const token = localStorage.getItem('token');
+    const res = await fetch(`${API_BASE}${url}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || 'Request failed');
+    return { data: json };
+  },
+};
